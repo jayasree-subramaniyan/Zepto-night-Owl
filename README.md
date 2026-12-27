@@ -8,7 +8,7 @@
 3. **Keep Bengaluru open and put Mumbai on 4-week probation** (at 93.1% retention, Bengaluru earns ~Rs 64,500 in W1–8 while Mumbai is near break-even at ~Rs 2,200 and ~-Rs 2,900 in W5–8; pause any Mumbai store below ~37 orders/night for 2 consecutive weeks).
 
 ## Key Links
-- **Live Dashboard:** [Zippto Night Owl Dashboard](https://zippto-night-owl-ixvwsnapptegcjmc6bzhusw.streamlit.app/)
+- **Live Dashboard:** [Zippto Night Owl Dashboard](https://zepto-night-owl-india-open-ai.streamlit.app/)
 - **Full Report:** [docs/report.pdf](docs/report.pdf) ([docs/report.md](docs/report.md))
 - **1-Page CFO Memo:** [docs/cfo_memo.pdf](docs/cfo_memo.pdf) ([docs/cfo_memo.md](docs/cfo_memo.md))
 - **12 Business Answers:** [answers.md](answers.md)

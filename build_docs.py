@@ -12,8 +12,8 @@ import pandas as pd
 import pymupdf
 from fpdf import FPDF
 
-DASHBOARD_URL = "https://zippto-night-owl-ixvwsnapptegcjmc6bzhusw.streamlit.app/"
-REPO_URL = "https://github.com/jayasree-subramaniyan/zippto-night-owl"
+DASHBOARD_URL = "https://zepto-night-owl-india-open-ai.streamlit.app/"
+REPO_URL = "https://github.com/jayasree-subramaniyan/Zepto-night-Owl"
 
 
 def _load_all_outputs():

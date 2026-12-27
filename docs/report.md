@@ -1,7 +1,7 @@
 # Zippto Night Owl: Standalone Analysis Report
 
-- **Live Dashboard:** [https://zippto-night-owl-ixvwsnapptegcjmc6bzhusw.streamlit.app/](https://zippto-night-owl-ixvwsnapptegcjmc6bzhusw.streamlit.app/)
-- **Repository:** [https://github.com/jayasree-subramaniyan/zippto-night-owl](https://github.com/jayasree-subramaniyan/zippto-night-owl)
+- **Live Dashboard:** [https://zepto-night-owl-india-open-ai.streamlit.app/](https://zepto-night-owl-india-open-ai.streamlit.app/)
+- **Repository:** [https://github.com/jayasree-subramaniyan/Zepto-night-Owl](https://github.com/jayasree-subramaniyan/Zepto-night-Owl)
 
 ## Executive Summary
 - **Question:** Are late-night orders (00:00–04:00 IST) making or losing money?
@@ -183,7 +183,7 @@ Margin follows the cost sheet formula, which does not deduct refunds. If the ful
 ---
 
 ## M5. Interactive Dashboard
-Live URL: [https://zippto-night-owl-ixvwsnapptegcjmc6bzhusw.streamlit.app/](https://zippto-night-owl-ixvwsnapptegcjmc6bzhusw.streamlit.app/)
+Live URL: [https://zepto-night-owl-india-open-ai.streamlit.app/](https://zepto-night-owl-india-open-ai.streamlit.app/)
 
 ---
 

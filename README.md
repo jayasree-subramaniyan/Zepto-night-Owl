@@ -12,6 +12,25 @@
 - **Full Report:** [docs/report.pdf](docs/report.pdf) ([docs/report.md](docs/report.md))
 - **1-Page CFO Memo:** [docs/cfo_memo.pdf](docs/cfo_memo.pdf) ([docs/cfo_memo.md](docs/cfo_memo.md))
 - **12 Business Answers:** [answers.md](answers.md)
+- **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Environment Config:** [.env.example](.env.example)
+
+## Feature Status
+| Page | Status | Notes |
+| --- | --- | --- |
+| Home | Working | Decision summary, city cards, headline KPIs, and 3 evidence charts |
+| Performance | Working | Night vs. day KPIs and weekly trends with right-panel filters |
+| Economics | Working | Sub-tabs: Night Economics (waterfall & heatmap) and Stores (volume vs. break-even) |
+| Planner | Working | Sub-tabs: Scenario (what-if), Break-even explorer, and 28-day Forecast |
+| Experiment | Working | Randomization checks, primary/secondary metrics, CUPED, and W1–W8 lift |
+| Records | Working | City → Store → Date drill-down with paginated orders table and CSV download |
+
+## Test Logins
+No login required — public dashboard.
+
+## AI Usage
+- [docs/ai_judgment.md](docs/ai_judgment.md) — where AI helped, how outputs were checked, and specific AI errors caught.
+- [docs/ai_log.md](docs/ai_log.md) — chronological log of AI-assisted steps.
 
 ## How to Run
 ### Dashboard only (no `data/` required)

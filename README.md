@@ -36,7 +36,7 @@ python -m venv .venv
 ```
 
 ## Folder Map
-- `app.py`, `dashboard/metrics.py` — 7-tab Streamlit dashboard and pure pandas metric functions.
+- `app.py`, `dashboard/metrics.py` — 6-page Streamlit dashboard (Home, Performance, Economics, Planner, Experiment, Records; Economics and Planner have sub-tabs) and pure pandas metric functions.
 - `app_data/` — Compact exported CSVs (`orders.csv.gz`, `users.csv`, `stores.csv`) used by the dashboard.
 - `sql/01_clean.sql`, `sql/02_questions.sql` — SQLite cleaning pipeline and 12 business questions.
 - `pipeline.py`, `run.py`, `export_data.py`, `make_quality_report.py` — Core ETL and data quality scripts.

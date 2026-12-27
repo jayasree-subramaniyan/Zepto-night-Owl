@@ -24,7 +24,7 @@ FROM raw_orders;
 -- Step 2: remove duplicates (AFTER step 1, else UTC/IST copies do not match).
 CREATE TABLE dedup AS
 SELECT * FROM (
-  SELECT std.*, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY created_ist) AS rn FROM std
+  SELECT std.*, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY created_ist, rowid) AS rn FROM std
 ) WHERE rn = 1;
 
 -- Step 3: remove test orders.

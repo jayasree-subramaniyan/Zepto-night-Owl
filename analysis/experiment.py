@@ -178,6 +178,8 @@ def run_experiment(data_dir="data"):
         cuped_adjust(df, "all_cm0", "pre_cm0"),
     ]
     summary_df = pd.DataFrame(metrics)
+    from analysis.multiplicity import add_holm_column
+    summary_df = add_holm_column(summary_df)
     summary_df.to_csv(out_dir / "experiment_summary.csv", index=False)
 
     # Weekly novelty & fade

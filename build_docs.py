@@ -80,6 +80,9 @@ def _compute_stats(d):
         "pre_orders_p": exp.loc["pre_orders", "p_value"],
         "all_cm0_diff": exp.loc["all_cm0", "diff"],
         "all_cm0_p": exp.loc["all_cm0", "p_value"],
+        "all_cm0_p_holm": exp.loc["all_cm0", "p_holm"],
+        "night_cm0_diff": exp.loc["night_cm0", "diff"],
+        "night_cm0_p_holm": exp.loc["night_cm0", "p_holm"],
         "day_diff": db_change["diff"],
         "day_p": db_change["p_value"],
         "repeat_pct": repeat_pct,
@@ -124,7 +127,7 @@ def write_cfo_memo(s):
 
 ## Why (3 Evidence Points)
 1. **Night loses money today**: Night orders lose **Rs {abs(s['night_cm']):.2f}/order** (day earns **Rs {s['day_cm']:.2f}**). Only **{s['profitable_n']} of {s['total_stores_n']}** night stores is profitable over 8 weeks because fixed store cost is **Rs {s['night_store']:.2f}/order** against **Rs {s['night_cm0']:.2f}** margin before store cost.
-2. **Free delivery lowers profit and its lift is fading**: Night-order lift fell from **{s['w1_lift']:.0f}%** in Week 1 to **{abs(s['w8_lift']):.0f}%** in Week 8, and free delivery lowered total margin before store cost per assigned user by **Rs {abs(s['all_cm0_diff']):.2f}** (`p-value = {s['all_cm0_p']:.3f}`, meaning this drop is unlikely to be random chance).
+2. **Free delivery lowers night profit and its lift is fading**: Night-order lift fell from **{s['w1_lift']:.0f}%** in Week 1 to **{abs(s['w8_lift']):.0f}%** in Week 8; night CM0 fell **Rs {abs(s['night_cm0_diff']):.2f}/user** (`p_holm = {s['night_cm0_p_holm']:.1e}`). Total CM0/user fell **Rs {abs(s['all_cm0_diff']):.2f}** (raw `p = {s['all_cm0_p']:.3f}`, `p_holm = {s['all_cm0_p_holm']:.2f}`, not significant at 5% after Holm correction).
 3. **No daytime habit spillover**: Night adopters did not increase daytime orders relative to non-adopters (`diff = {s['day_diff']:+.3f}` orders/user, `p-value = {s['day_p']:.3f}`).
 
 ## Counter-Argument: Does {s['repeat_pct']:.1f}% Night Repeat Prove a Habit?
@@ -183,7 +186,7 @@ Pause any Mumbai night store whose volume stays below its **Rs 25-fee break-even
     body(
         f"2. Free delivery lowers profit and its lift is fading: Night-order lift fell from {s['w1_lift']:.0f}% in Week 1 "
         f"to {abs(s['w8_lift']):.0f}% in Week 8, and free delivery lowered total margin before store cost per assigned user by "
-        f"Rs {abs(s['all_cm0_diff']):.2f} (p-value = {s['all_cm0_p']:.3f}, meaning unlikely to be random chance)."
+        f"Rs {abs(s['night_cm0_diff']):.2f}/user (p_holm = {s['night_cm0_p_holm']:.1e}). Total CM0/user fell Rs {abs(s['all_cm0_diff']):.2f} (raw p = {s['all_cm0_p']:.3f}, p_holm = {s['all_cm0_p_holm']:.2f}, not significant at 5% after Holm correction)."
     )
     body(
         f"3. No daytime habit spillover: Night adopters did not increase daytime orders relative to non-adopters "
@@ -267,7 +270,7 @@ Are night orders margin-positive? **Yes before fixed store cost (`CM0 = Rs {s['n
 
 ## M4. Free-Delivery Experiment Readout
 - **Randomisation check:** Free `21,098` vs Control `20,902` (`SRM p = {s['srm_p']:.3f}`); pre-launch orders balance `3.408` vs `3.414` (`p = {s['pre_orders_p']:.3f}`).
-- **Primary metric (`all_cm0` per user):** `{exp.loc['all_cm0', 'diff']:+.2f}` (`p = {exp.loc['all_cm0', 'p_value']:.4f}`).
+- **Primary metric (`all_cm0` per user):** `{exp.loc['all_cm0', 'diff']:+.2f}` (raw `p = {exp.loc['all_cm0', 'p_value']:.4f}`, Holm-adjusted `p_holm = {exp.loc['all_cm0', 'p_holm']:.4f}` — not significant at 5% after correction; `night_cm0` `{exp.loc['night_cm0', 'diff']:+.2f}` remains significant at `p_holm = {exp.loc['night_cm0', 'p_holm']:.2e}`).
 - **Novelty fade:** Weeks 1–4 `+{weekly.loc['weeks_1_4', 'lift_pct']:.1f}%` -> Weeks 5–8 `+{weekly.loc['weeks_5_8', 'lift_pct']:.1f}%`.
 
 ---
@@ -475,7 +478,7 @@ Live URL: [{DASHBOARD_URL}]({DASHBOARD_URL})
     table(["Period", "Free", "Control", "Lift %", "95% CI", "p-value"], w_rows, [28, 24, 24, 24, 52, 30])
     p(
         f"Conclusion: Free delivery increased night orders by +14.85% overall, but the lift faded from +{s['w1_lift']:.1f}% (W1) "
-        f"to {s['w8_lift']:.1f}% (W8) and reduced primary total CM0/user by Rs {abs(s['all_cm0_diff']):.2f} (p = {s['all_cm0_p']:.3f})."
+        f"to {s['w8_lift']:.1f}% (W8); night CM0/user fell Rs {abs(s['night_cm0_diff']):.2f} (p_holm = {s['night_cm0_p_holm']:.1e}) and total CM0/user fell Rs {abs(s['all_cm0_diff']):.2f} (raw p = {s['all_cm0_p']:.3f}, p_holm = {s['all_cm0_p_holm']:.2f}, not significant at 5%)."
     )
     img(ROOT / "docs" / "charts" / "weekly_lift_ci.png", w=160)
 

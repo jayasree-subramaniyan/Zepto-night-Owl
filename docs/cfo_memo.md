@@ -4,7 +4,7 @@
 
 ## Why (3 Evidence Points)
 1. **Night loses money today**: Night orders lose **Rs 21.52/order** (day earns **Rs 97.17**). Only **1 of 16** night stores is profitable over 8 weeks because fixed store cost is **Rs 70.23/order** against **Rs 48.71** margin before store cost.
-2. **Free delivery lowers profit and its lift is fading**: Night-order lift fell from **37%** in Week 1 to **0%** in Week 8, and free delivery lowered total margin before store cost per assigned user by **Rs 7.47** (`p-value = 0.020`, meaning this drop is unlikely to be random chance).
+2. **Free delivery lowers night profit and its lift is fading**: Night-order lift fell from **37%** in Week 1 to **0%** in Week 8; night CM0 fell **Rs 12.48/user** (`p_holm = 4.4e-47`). Total CM0/user fell **Rs 7.47** (raw `p = 0.020`, `p_holm = 0.10`, not significant at 5% after Holm correction).
 3. **No daytime habit spillover**: Night adopters did not increase daytime orders relative to non-adopters (`diff = -0.053` orders/user, `p-value = 0.089`).
 
 ## Counter-Argument: Does 85.7% Night Repeat Prove a Habit?

@@ -40,9 +40,13 @@ Fixed store cost is excluded from user-level margin (`CM0`) because it does not 
 
 ![Weekly Lift with 95% CI](charts/weekly_lift_ci.png)
 
+## Multiple comparisons
+
+We apply the Holm-Bonferroni step-down correction (`analysis/multiplicity.py`) across the 8 primary post-launch metrics: `night_conv`, `night_orders`, `day_orders`, `all_orders`, `night_aov`, `all_aov`, `night_cm0`, and `all_cm0` (stored in the `p_holm` column of `outputs/experiment_summary.csv`). After correction, the all-orders margin effect (`all_cm0`, `-₹7.47/user`) has raw `p = 0.0204` and Holm-adjusted `p_holm = 0.1018`, so it is **not significant at 5% after correction**. The night margin drop (`night_cm0`, `p_holm = 4.40e-47`), night orders lift (`night_orders`, `p_holm = 1.16e-09`), and all-orders lift (`all_orders`, `p_holm = 0.00069`) remain strongly significant.
+
 ## Limitations
 
-- **Primary metric & multiple testing**: Many metrics are reported above; the **primary decision metric is total `CM0` per user** (`-₹7.47`, `p = 0.020`), evaluated before secondary metrics.
+- **Primary metric & multiple testing**: The all-orders margin effect (`all_cm0`, `-₹7.47/user`) has raw `p = 0.0204` and Holm-adjusted `p_holm = 0.1018`, so it is not significant at 5% after correcting across the 8 primary metrics. The night margin drop (`night_cm0`, `p_holm = 4.40e-47`) and night orders lift (`night_orders`, `p_holm = 1.16e-09`) remain highly significant.
 - **Week-8 lift is noisy, not proven zero**: Week 8 is a single noisy week (`0.0%` lift with a wide confidence interval); the correct conclusion is that the novelty lift is **fading** (from `22.4%` in weeks 1–4 to `7.5%` in weeks 5–8), not that it is proven zero.
 - **What the experiment actually tests**: It tests **free night delivery vs. ₹25 fee**, not whether offering late-night service itself builds a long-term customer habit.
 - **Fixed store costs excluded from user-level margin**: User-level `CM0` excludes the ₹2,300/store/night fixed cost because it is identical across experiment groups.
